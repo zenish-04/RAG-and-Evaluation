@@ -1,0 +1,19 @@
+FastAPI is a Python web framework for building APIs. It uses type hints and Pydantic to validate request and response data automatically, and it generates interactive docs at /docs.
+
+Async route handlers in FastAPI are defined with async def. They let the server handle other requests while one request is waiting on something slow, like a database query or an API call. Blocking code inside an async route blocks the whole event loop, so slow sync work should go in a normal def route or a thread pool.
+
+Dependencies in FastAPI are declared with Depends. They are used to share logic such as getting a database session or the current user. FastAPI calls the dependency for each request and passes the result into the route function.
+
+JWT stands for JSON Web Token. After a user logs in, the server issues a signed token containing claims such as the user id and an expiry time. The client sends it in the Authorizat JWT ion header as a Bearer token, and the server verifies the signature on every request instead of storing sessions.
+
+SQLAlchemy is an ORM for Python. Models are classes mapped to database tables, and a Session is used to add, query, and commit changes. Alembic is the companion tool that manages schema migrations as the models change.
+
+An embedding is a list of numbers that represents the meaning of a piece of text. Similar texts have vectors that point in similar directions. Cosine similarity measures how close two vectors are, with values near 1 meaning very similar.
+
+RAG stands for retrieval-augmented generation. First, relevant chunks of text are retrieved by embedding search. Then those chunks are placed in the prompt so the language model answers from them instead of from memory. This reduces made-up answers and lets the model use private or recent documents.
+
+Chunking means splitting a long document into smaller pieces before embedding. Chunks that are too large blur many topics together, and chunks that are too small lose context. A common starting point is a few hundred words per chunk, with a small overlap between neighbors.
+
+Tool calling lets a language model request that your code run a function. The model returns the function name and arguments as JSON, your code runs the function, and the result is sent back to the model as a tool message so it can write the final answer.
+
+Ollama runs open language models locally and exposes an OpenAI-compatible API at localhost:11434. The llama3.1:8b model is used for chat, and nomic-embed-text is used for embeddings.
